@@ -1,0 +1,22 @@
+cabal-version: 3.0
+name: haskell-ffi-th
+version: 0.1.0.0
+license: BSD-3-Clause
+build-type: Simple
+
+library
+  exposed-modules:
+      Bridge.FFI.TH
+  other-modules:
+      Bridge.FFI.TH.Decode
+      Bridge.FFI.TH.Generate
+      Bridge.FFI.TH.Manifest
+      Bridge.FFI.TH.Types
+  hs-source-dirs:
+      src
+  default-language: Haskell2010
+  build-depends:
+      base >= 4.19 && < 4.22
+    , template-haskell
+  ghc-options:
+      -Wall
