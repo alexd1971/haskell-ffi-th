@@ -1,10 +1,10 @@
--- | Template Haskell helpers for exposing Haskell functions to Dart through
+-- | Template Haskell helpers for exposing Haskell functions through
 -- @foreign export@ declarations.
 --
 -- A user module describes the exported API with 'foreignExport' and optional
 -- 'foreignStorable' entries, then calls 'deriveForeignExports'. The splice
--- generates C-callable wrappers and, when @FLUTTER_HASKELL_FFI_MANIFEST@ is set,
--- writes the JSON manifest consumed by the Dart API generator.
+-- generates C-callable wrappers and, when @HASKELL_FFI_MANIFEST@ is set,
+-- writes the JSON manifest consumed by the FFI API generator.
 module Bridge.FFI.TH
   ( foreignExport
   , foreignStorable

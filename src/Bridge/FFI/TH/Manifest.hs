@@ -13,17 +13,17 @@ import System.Environment (lookupEnv)
 
 import Bridge.FFI.TH.Types
 
--- | Write the manifest when @FLUTTER_HASKELL_FFI_MANIFEST@ is present.
+-- | Write the manifest when @HASKELL_FFI_MANIFEST@ is present.
 --
--- @FLUTTER_HASKELL_FFI_LIBRARY_NAME@ optionally overrides the Dart dynamic
--- library name; it defaults to @haskell@.
+-- @HASKELL_FFI_LIBRARY_NAME@ optionally overrides the dynamic library name
+-- referenced by the manifest; it defaults to @haskell@.
 writeManifest :: [DerivedSpec] -> IO ()
 writeManifest derivedSpecs = do
-  outputPath <- lookupEnv "FLUTTER_HASKELL_FFI_MANIFEST"
+  outputPath <- lookupEnv "HASKELL_FFI_MANIFEST"
   case outputPath of
     Nothing -> pure ()
     Just path -> do
-      libraryName <- lookupEnv "FLUTTER_HASKELL_FFI_LIBRARY_NAME"
+      libraryName <- lookupEnv "HASKELL_FFI_LIBRARY_NAME"
       writeFile path (manifestJson (fromMaybe "haskell" libraryName) derivedSpecs)
 
 manifestJson :: String -> [DerivedSpec] -> String
