@@ -26,7 +26,7 @@
           haskellPackages = pkgs.haskell.packages.ghc9103;
         in
         {
-          default = haskellPackages.callCabal2nix "haskell-ffi-th" ./. { };
+          default = haskellPackages.callPackage ./nix/generated/haskell-ffi-th.nix { };
         });
 
       devShells = forAllSystems (pkgs:
